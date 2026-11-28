@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>HakugeiDesk</AssemblyName>
+    <Product>Hakugei Desk</Product>
+    <AssemblyTitle>Hakugei Desk</AssemblyTitle>
+    <Version>0.1.0</Version>
+    <Description>Unofficial EQ control app for the HAKUGEI USB-C DAC adapter</Description>
+    <Company>Max028</Company>
+    <Authors>Max028 and contributors</Authors>
+    <Copyright>Copyright (c) 2026 Max028 and contributors. MIT License.</Copyright>
+    <!-- Keep local folder names out of the binaries. -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=HakugeiDesk</PathMap>
+    <!-- Portable single-file build: dotnet publish -c Release -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico"/>
+  </ItemGroup>
+
+</Project>

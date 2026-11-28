@@ -1,0 +1,170 @@
+<Window x:Class="HakugeiDesk.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:HakugeiDesk"
+        Title="Hakugei Desk" Icon="Assets/app.ico" Width="1240" Height="780" MinWidth="1120" MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" CornerRadius="0"
+                      GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+  <Grid x:Name="Root">
+
+    <!-- ============ Title bar ============ -->
+    <DockPanel Height="40" VerticalAlignment="Top">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="LangButton" Style="{StaticResource LangBtn}" Click="Language_Click" Margin="0,0,6,0"
+                    ToolTip="{x:Static local:L.LanguageTitle}" AutomationProperties.Name="{x:Static local:L.LanguageTitle}">
+                <StackPanel Orientation="Horizontal" Margin="12,0">
+                    <TextBlock Text="&#xE774;" FontFamily="{StaticResource Icons}" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="LangCode" Margin="7,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{StaticResource CaptionBtn}" Content="&#xE921;" Click="Minimize_Click"
+                    ToolTip="{x:Static local:L.Minimize}" AutomationProperties.Name="{x:Static local:L.Minimize}"/>
+            <Button x:Name="MaxButton" Style="{StaticResource CaptionBtn}" Content="&#xE922;" Click="Maximize_Click"
+                    ToolTip="{x:Static local:L.Maximize}" AutomationProperties.Name="{x:Static local:L.Maximize}"/>
+            <Button Style="{StaticResource CloseBtn}" Content="&#xE8BB;" Click="Close_Click"
+                    ToolTip="{x:Static local:L.Close}" AutomationProperties.Name="{x:Static local:L.Close}"/>
+        </StackPanel>
+        <StackPanel x:Name="TitleContent" Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
+            <Image Source="Assets/app.ico" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Text="HAKUGEI" Margin="10,0,0,0" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <TextBlock Text="Desk" Margin="5,0,0,0" FontSize="12" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+        </StackPanel>
+    </DockPanel>
+
+    <Grid Margin="20,44,20,20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ Left: the device and what applies to the whole EQ ============ -->
+        <StackPanel>
+            <ContentControl Style="{StaticResource Card}" Padding="0">
+                <StackPanel>
+                    <Border CornerRadius="16,16,0,0" Background="{StaticResource Shell}" Height="150" ClipToBounds="True">
+                        <Grid>
+                            <!-- The adapter's clear shell, drawn as a translucent slab with its USB-C plug -->
+                            <Border Width="190" Height="76" CornerRadius="14" Background="#33FFFFFF" BorderBrush="#66FFFFFF"
+                                    BorderThickness="1.5" Margin="0,0,0,18">
+                                <TextBlock Text="HAKUGEI" Foreground="White" FontFamily="{StaticResource Display}" FontSize="26"
+                                           FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <Border Width="38" Height="20" CornerRadius="0,0,6,6" Background="#4DFFFFFF" VerticalAlignment="Bottom"
+                                    Margin="0,0,0,16"/>
+                        </Grid>
+                    </Border>
+                    <StackPanel Margin="18,14,18,16">
+                        <TextBlock Text="HAKUGEI" FontFamily="{StaticResource Display}" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Text="USB-C DAC · USB Audio Pro" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource Faint}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="StatusText" Margin="7,0,0,0" Foreground="{StaticResource Muted}"
+                                       Text="{x:Static local:L.Searching}" TextTrimming="CharacterEllipsis" MaxWidth="160"/>
+                            <TextBlock x:Name="FirmwareText" Margin="10,0,0,0" Foreground="{StaticResource Faint}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="ModelNote" Style="{StaticResource Hint}" Margin="0,4,0,0" Visibility="Collapsed"
+                                   Text="{x:Static local:L.Simulation}"/>
+                    </StackPanel>
+                </StackPanel>
+            </ContentControl>
+
+            <StackPanel x:Name="DeviceControls">
+                <!-- EQ switch -->
+                <ContentControl Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18,14">
+                    <StackPanel>
+                        <DockPanel>
+                            <ToggleButton x:Name="EqSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" Checked="EqSwitch_Changed" Unchecked="EqSwitch_Changed"
+                                          AutomationProperties.Name="{x:Static local:L.EqTitle}"/>
+                            <TextBlock Text="{x:Static local:L.EqTitle}" Style="{StaticResource Title}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Text="{x:Static local:L.EqHint}" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- Global gain (analog DAC gain, register 0x3B) -->
+                <ContentControl Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18,14">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock x:Name="GlobalGainText" DockPanel.Dock="Right" Style="{StaticResource Value}" FontSize="14"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="{x:Static local:L.GlobalGainTitle}" Style="{StaticResource Title}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Slider x:Name="GlobalGainSlider" Style="{StaticResource PlainSlider}" Minimum="1" Maximum="15" Value="13"
+                                Margin="0,6,0,0" AutomationProperties.Name="{x:Static local:L.GlobalGainTitle}"/>
+                        <TextBlock x:Name="GlobalGainNote" Text="{x:Static local:L.GlobalGainHint}" Style="{StaticResource Hint}"/>
+                    </StackPanel>
+                </ContentControl>
+
+                <!-- DAC memory: what is active now versus what survives unplugging -->
+                <ContentControl Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18,14">
+                    <StackPanel>
+                        <TextBlock Text="{x:Static local:L.MemoryTitle}" Style="{StaticResource Title}"/>
+                        <DockPanel Margin="0,8,0,0">
+                            <Ellipse x:Name="MemoryDot" Width="7" Height="7" Fill="{StaticResource Ok}" VerticalAlignment="Top" Margin="0,6,8,0"/>
+                            <TextBlock x:Name="MemoryText" TextWrapping="Wrap"/>
+                        </DockPanel>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="8"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="SaveButton" Style="{StaticResource PrimaryBtn}" Content="{x:Static local:L.SaveButton}"
+                                    Click="Save_Click"/>
+                            <Button x:Name="FlatButton" Grid.Column="2" Style="{StaticResource SecondaryBtn}" Content="{x:Static local:L.FlatButton}"
+                                    Click="Flat_Click" ToolTip="{x:Static local:L.FlatHint}"/>
+                        </Grid>
+                        <TextBlock Text="{x:Static local:L.SaveHint}" Style="{StaticResource Hint}" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </ContentControl>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- ============ Right: the response and the five bands ============ -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border x:Name="ErrorBanner" Background="{StaticResource DangerBg}" CornerRadius="12"
+                    Padding="14,8" Margin="0,0,0,12" Visibility="Collapsed">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource IconBtn}" Content="✕" Click="DismissError_Click"
+                            ToolTip="{x:Static local:L.Close}" AutomationProperties.Name="{x:Static local:L.Close}"/>
+                    <TextBlock x:Name="ErrorText" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource Danger}"/>
+                </DockPanel>
+            </Border>
+
+            <ContentControl Grid.Row="1" Style="{StaticResource Card}" Padding="18,14,18,12">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <TextBlock x:Name="StreamText" DockPanel.Dock="Right" Style="{StaticResource Hint}" TextWrapping="NoWrap"
+                                   VerticalAlignment="Center" ToolTipService.ShowDuration="30000">
+                            <TextBlock.ToolTip>
+                                <ToolTip MaxWidth="360">
+                                    <TextBlock Text="{x:Static local:L.StreamHint}" TextWrapping="Wrap"/>
+                                </ToolTip>
+                            </TextBlock.ToolTip>
+                        </TextBlock>
+                        <TextBlock Text="{x:Static local:L.ResponseTitle}" Style="{StaticResource Title}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <local:EqGraph x:Name="Graph" MinHeight="200"/>
+                </DockPanel>
+            </ContentControl>
+
+            <UniformGrid x:Name="BandsHost" Grid.Row="2" Rows="1" Columns="5" Margin="-7,14,-7,0"/>
+        </Grid>
+    </Grid>
+  </Grid>
+</Window>
