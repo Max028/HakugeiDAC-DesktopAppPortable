@@ -13,7 +13,7 @@ Free and open source (MIT), independent and unofficial. HAKUGEI publishes no sof
 
 | Device | USB identity | Status |
 | :--- | :--- | :--- |
-| HAKUGEI ALC5686 ANC-DAC adapter, orange and black editions | `3302:20D2`, product `USB Audio Pro`, maker `TTGK Technology` | Tested on real hardware (firmware 1.0): reads, EQ switch and band writes with read-back, saving to flash, the saved EQ surviving an unplug |
+| HAKUGEI ALC5686 ANC-DAC adapter, orange and black editions | `3302:20D2`, product `USB Audio Pro`, maker `TTGK Technology` | Tested on real hardware (firmware 1.0): reads; EQ switch, peak and shelf bands and global gain written with read-back; saving to flash; the saved EQ surviving an unplug |
 
 The app opens a device only when the vendor ID, product ID, product name and HID report sizes all match, and only
 after it answers a register read the way this firmware does. Other dongles on the same vendor ID are never written to.
@@ -125,8 +125,8 @@ build on it.
   the working memory was saved. It says so instead of claiming everything is saved, and the Save button is always available.
 - **Verified on the unit**: reads; EQ switch and band writes with read-back; two saves (EQ on, then off), each with
   the reconnection and a matching read-back; a saved EQ still there after a physical unplug; and the unit put back to
-  its factory state and saved. Shelf types and the global gain write were measured by Contour on the AD1 and follow
-  the same rules; they have not been written on this unit yet.
+  its factory state and saved; low and high shelf types (codes 3 and 4) and a global gain step written and read
+  back. How shelves and gain steps sound (their limits and the 1.5 dB step) was measured by Contour on the AD1.
 
 ### Compared with the other two DAC apps
 
@@ -214,6 +214,15 @@ Input report `0x4B` answers with the same header; a write is acknowledged with t
 | `0x3B` | Global gain step 1–15 (13 = 0 dB) |
 
 See `HakugeiDesk/Dac/KtProtocol.cs` and `HidDacTransport.cs`.
+
+## Other apps in the series
+
+Portable, unofficial Windows apps for other USB DACs, built on the same structure:
+
+- [Leteciel Desk](https://github.com/Max028/LetecielDAC-DesktopAppPortable): LETECIEL Magivant and Magic Flute
+  (volume, gain, filters, balance, LED, presets).
+- [Tanchjim Desk](https://github.com/Max028/TanchjimDAC-DesktopAppPortable): TANCHJIM LUNA AT, LUNA and SPACE
+  (volume, gain, filters, DAC mode, DRE, balance).
 
 ## Artwork
 
