@@ -8,6 +8,8 @@ public sealed class AppSettings
 {
     /// <summary>UI language code (one of Languages); empty follows the Windows display language.</summary>
     public string Language { get; set; } = "";
+    /// <summary>"" follows Windows' app mode, otherwise "light" or "dark".</summary>
+    public string Theme { get; set; } = "";
 
     /// <summary>Order matches the arguments of L.T.</summary>
     public static readonly string[] Languages = { "it", "en", "zh", "ja", "fr", "de", "es", "pt" };
@@ -20,8 +22,10 @@ public sealed class AppSettings
     {
         try
         {
-            var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllBytes(FilePath)) ?? new AppSettings();
+            // ReadAllText drops a byte order mark, which a hand edit in Notepad may add.
+            var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new AppSettings();
             if (!Languages.Contains(s.Language)) s.Language = "";
+            if (s.Theme is not ("" or "light" or "dark")) s.Theme = "";
             return s;
         }
         catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException)

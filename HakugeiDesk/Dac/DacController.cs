@@ -246,6 +246,20 @@ public sealed class DacController : IDisposable
     public bool SetLanguage(string code)
     {
         _settings.Language = AppSettings.Languages.Contains(code) ? code : "";
+        return SaveSettings();
+    }
+
+    /// <summary>The theme chosen in the app: "" follows Windows, otherwise "light" or "dark".</summary>
+    public string Theme => _settings.Theme;
+
+    public bool SetTheme(string choice)
+    {
+        _settings.Theme = choice is "light" or "dark" ? choice : "";
+        return SaveSettings();
+    }
+
+    bool SaveSettings()
+    {
         try { _settings.Save(); return true; }
         catch (Exception e) { ShowError(L.F(L.ErrSaveSettings, e.Message)); return false; }
     }

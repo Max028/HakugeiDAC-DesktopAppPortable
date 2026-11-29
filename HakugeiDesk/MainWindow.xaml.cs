@@ -19,7 +19,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         Language = System.Windows.Markup.XmlLanguage.GetLanguage(L.Ietf);
+        Themes.Apply(Themes.ResolveDark(_dac.Theme)); // before the window's resources are first resolved
         InitializeComponent();
+        ThemeGlyph.Text = Themes.IsDark ? MoonGlyph : SunGlyph;
         LangCode.Text = L.Code.ToUpperInvariant();
 
         for (int i = 0; i < _bands.Length; i++)
@@ -35,7 +37,12 @@ public partial class MainWindow : Window
         GlobalGainSlider.ValueChanged += (_, _) => GlobalGainText.Text = GainDb((int)GlobalGainSlider.Value);
 
         _dac.Changed += QueueRender;
-        SourceInitialized += (_, _) => UseRoundedCorners();
+        SourceInitialized += (_, _) =>
+        {
+            UseRoundedCorners();
+            UseDarkFrame(Themes.IsDark);
+            HwndSource.FromHwnd(new WindowInteropHelper(this).Handle).AddHook(OnWindowMessage);
+        };
         StateChanged += (_, _) => UpdateChromeState();
         Activated += (_, _) => TitleContent.Opacity = 1;
         Deactivated += (_, _) => TitleContent.Opacity = 0.5;
@@ -177,6 +184,53 @@ public partial class MainWindow : Window
         _exiting = true;
         Close(); // releases the DAC before the new instance opens it
         System.Diagnostics.Process.Start(start);
+    }
+
+    // ---- theme ------------------------------------------------------------------------------------
+
+    const string SunGlyph = "", MoonGlyph = "";
+
+    void Theme_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu { PlacementTarget = ThemeButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        foreach (var (choice, name) in new[] { ("", L.ThemeSystem), ("light", L.ThemeLight), ("dark", L.ThemeDark) })
+        {
+            if (choice == "light") menu.Items.Add(new Separator());
+            menu.Items.Add(MenuEntry(name, _dac.Theme == choice, () =>
+            {
+                if (choice != _dac.Theme && _dac.SetTheme(choice)) ApplyTheme();
+            }));
+        }
+        menu.IsOpen = true;
+    }
+
+    /// <summary>Applies the chosen theme at once: every colour is a DynamicResource, the graph and the frame are redrawn.</summary>
+    void ApplyTheme()
+    {
+        bool dark = Themes.ResolveDark(_dac.Theme);
+        if (dark == Themes.IsDark) return;
+        Themes.Apply(dark);
+        ThemeGlyph.Text = dark ? MoonGlyph : SunGlyph;
+        UseDarkFrame(dark);
+        Render();
+        Graph.InvalidateVisual();
+    }
+
+    /// <summary>Follows Windows when it switches between light and dark app mode (only with the "system" choice).</summary>
+    IntPtr OnWindowMessage(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        const int WM_SETTINGCHANGE = 0x001A;
+        if (msg == WM_SETTINGCHANGE && _dac.Theme == "" && lParam != IntPtr.Zero &&
+            Marshal.PtrToStringUni(lParam) == "ImmersiveColorSet")
+            Dispatcher.BeginInvoke(ApplyTheme);
+        return IntPtr.Zero;
+    }
+
+    /// <summary>The window border and shadow drawn by Windows follow the theme too.</summary>
+    void UseDarkFrame(bool dark)
+    {
+        int value = dark ? 1 : 0; // DWMWA_USE_IMMERSIVE_DARK_MODE
+        DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref value, sizeof(int));
     }
 
     // ---- integrated title bar ---------------------------------------------------------------------

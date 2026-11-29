@@ -1,0 +1,28 @@
+{
+    "version": "0.1.0",
+    "description": "Unofficial EQ control app for the HAKUGEI USB-C DAC adapter (USB Audio Pro)",
+    "homepage": "https://github.com/Max028/HakugeiDAC-DesktopAppPortable",
+    "license": "MIT",
+    "notes": "Settings are kept across updates; the EQ itself is stored in the DAC. The version and hash are filled in by the first release.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Max028/HakugeiDAC-DesktopAppPortable/releases/download/v0.1.0/HakugeiDesk.exe",
+            "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+    },
+    "shortcuts": [
+        [
+            "HakugeiDesk.exe",
+            "Hakugei Desk"
+        ]
+    ],
+    "persist": "HakugeiData",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Max028/HakugeiDAC-DesktopAppPortable/releases/download/v$version/HakugeiDesk.exe"
+            }
+        }
+    }
+}

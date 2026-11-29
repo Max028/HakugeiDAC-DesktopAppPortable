@@ -55,6 +55,19 @@ public static class L
         "Lingua di sistema", "System language", "跟随系统", "システムの言語",
         "Langue du système", "Systemsprache", "Idioma del sistema", "Idioma do sistema");
 
+    public static readonly string ThemeTitle = T(
+        "Tema", "Theme", "主题", "テーマ",
+        "Thème", "Design", "Tema", "Tema");
+    public static readonly string ThemeSystem = T(
+        "Tema di sistema", "System theme", "跟随系统", "システムのテーマ",
+        "Thème du système", "Systemdesign", "Tema del sistema", "Tema do sistema");
+    public static readonly string ThemeLight = T(
+        "Chiaro", "Light", "浅色", "ライト",
+        "Clair", "Hell", "Claro", "Claro");
+    public static readonly string ThemeDark = T(
+        "Scuro", "Dark", "深色", "ダーク",
+        "Sombre", "Dunkel", "Oscuro", "Escuro");
+
     // ---- device card ------------------------------------------------------------------------------
     public static readonly string Searching = T(
         "Ricerca del DAC…", "Looking for the DAC…", "正在查找 DAC…", "DAC を検索中…",

@@ -8,8 +8,17 @@ supported by HAKUGEI**, by TTGK Technology, by KT Micro or by the authors of any
 
 ## Artwork
 
-The app icon and the drawing of the adapter in the window were made for this project and are covered by this
-repository's license. No artwork from the manufacturer is included.
+`HakugeiDesk/Assets/app.ico` is built from the HAKUGEI logo (`art/hakugei-logo.svg`, rendered by `art/make-icon.ps1`),
+and the title bar draws the HAKUGEI wordmark (`art/hakugei-wordmark.svg`, the `Wordmark` geometry in `Theme.xaml`). They remain the property of HAKUGEI, are included only to
+identify the hardware this app works with, and are **not** covered by this repository's license. Rights holders who
+want them removed can open an issue and they will be taken down.
+
+`HakugeiDesk/Assets/cover.jpg` and `cover-dark.jpg` (cropped from `art/hakugei-illustration.jpg` and
+`art/hakugei-illustration-dark.jpg`) are new scenes generated with an AI image tool (Google Gemini), **freely
+inspired by the character printed on the two editions of the adapter** (orange and black) and on the card that comes
+with it. They are not the original artwork, of which no digital copy is published. Because the character design
+comes from HAKUGEI's packaging, the images are included only to show which device is connected and are **not**
+covered by this repository's license; the same removal terms apply.
 
 ## Prior work
 

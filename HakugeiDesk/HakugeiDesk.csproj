@@ -28,7 +28,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\app.ico"/>
+    <Resource Include="Assets\app.ico;Assets\cover.jpg;Assets\cover-dark.jpg"/>
   </ItemGroup>
 
 </Project>

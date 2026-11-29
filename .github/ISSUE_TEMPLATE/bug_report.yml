@@ -1,0 +1,67 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check that you are on the [latest release](../releases/latest) first.
+        Do not paste personal data: the app never needs your name, email or file paths.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Plug in the adapter
+        2. Open Hakugei Desk
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Hakugei Desk version
+      description: Right-click HakugeiDesk.exe → Properties → Details → Product version.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Model and edition
+      options:
+        - ALC5686 ANC-DAC, orange
+        - ALC5686 ANC-DAC, black / clear
+        - Another HAKUGEI DAC / not sure
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: DAC firmware
+      description: Shown next to the status under the illustration, if it connects.
+      placeholder: "1.0"
+  - type: input
+    id: rate
+    attributes:
+      label: Sample rate set in Windows
+      description: Shown above the response graph ("Frequencies for the … kHz stream").
+      placeholder: "48 kHz"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press Win+R, type `winver`.
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or error message
+      description: A screenshot of the app or the exact text of the red error banner helps a lot.

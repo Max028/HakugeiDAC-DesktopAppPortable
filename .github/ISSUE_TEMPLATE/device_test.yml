@@ -1,0 +1,65 @@
+name: Adapter test report
+description: You own a HAKUGEI DAC (any model or edition)? Tell us what works. Every report helps, even a short one.
+title: "Device test: "
+labels: [help wanted]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hakugei Desk was tested on one ALC5686 ANC-DAC (firmware 1.0). Reports from other units, editions, firmware
+        versions and other HAKUGEI models tell us whether they speak the same register protocol.
+        **Start with a low volume and IEMs out of your ears** while you try the bands: boosts add level.
+        If the app does not recognise your DAC, the hardware ID alone already helps. Tick what you checked; leave the rest empty.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Model and edition
+      options:
+        - ALC5686 ANC-DAC, orange
+        - ALC5686 ANC-DAC, black / clear
+        - Another HAKUGEI DAC (name it below)
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware ID and device name
+      description: Device Manager → Sound, video and game controllers → your DAC → Details → Hardware IDs.
+      placeholder: "USB\\VID_3302&PID_20D2 · USB Audio Pro"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Hakugei Desk version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: DAC firmware shown in the app
+      placeholder: "1.0"
+  - type: checkboxes
+    id: detection
+    attributes:
+      label: Detection
+      options:
+        - label: Status says Connected and the firmware is shown
+        - label: The bands read 0 dB at 2, 4, 10, 16 and 20 kHz on a new unit (48 kHz in Windows)
+  - type: checkboxes
+    id: controls
+    attributes:
+      label: Controls (you can hear the change)
+      options:
+        - label: EQ switch on / off
+        - label: A peak band boost or cut
+        - label: Low shelf / high shelf
+        - label: Global gain
+        - label: Save to DAC (the DAC reconnects after about a second and the app says everything is saved)
+        - label: After unplugging and replugging, the saved EQ is still there (also on a phone)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything wrong or surprising?
+      description: Controls that do nothing, wrong values, errors (copy the red banner text), screenshots.
