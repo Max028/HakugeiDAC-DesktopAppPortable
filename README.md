@@ -20,9 +20,10 @@ after it answers a register read the way this firmware does. Other dongles on th
 
 ### Other HAKUGEI DACs
 
-HAKUGEI is mainly a cable brand and publishes no product list, so it is not known whether other HAKUGEI DACs share
-this firmware. Retailers also list a *Type-C / Lightning to 4.4mm* adapter and Lightning DACs (*C100*); none of them has
-been tested. Lightning models cannot be connected to a PC anyway.
+HAKUGEI is mainly a cable brand and publishes no product list. WalkPlay's device catalogue lists two more HAKUGEI
+DACs, *Hakugei-DACpro* (`3302:43CF`) and *DSP.H.268* (`3302:C20A`); both use WalkPlay's own "CB" protocol, not the
+KT Micro one, so this app cannot drive them. Retailers also list a *Type-C / Lightning to 4.4mm* adapter and Lightning
+DACs (*C100*); none of them has been tested, and Lightning models cannot be connected to a PC anyway.
 
 Hakugei Desk ignores any other device, so trying it with another DAC is harmless: it only shows *Connect the HAKUGEI
 adapter*. If you own another HAKUGEI DAC, you can help:
@@ -35,6 +36,11 @@ A DAC that reports `VID_3302&PID_20D2` and *USB Audio Pro* is very likely the sa
 A different ID may still use the same register protocol: the app would then need to be told about it, after a check
 that it answers the same reads. The protocol is shared by other dongles too (the Kiwi Ears AD1, see below), which are
 deliberately not driven by this app; [Contour](https://github.com/Chronosauros/contour) supports them on Android.
+
+**[Compatibility with other DACs](docs/compatibility.md)** lists every device known to speak the same protocol (and
+those on the same vendor ID that do not), their limits, and what the app would need to support them. It comes from
+research done to check compatibility and to learn the adapter's origin and workings; all rights remain with the
+respective sources, which are linked there and listed in [NOTICE.md](NOTICE.md).
 
 ## Features
 
@@ -104,8 +110,11 @@ build on it.
 - **The label and the firmware disagree.** The shell and the box say *ALC5686* (a Realtek USB audio codec), but the
   firmware answers the **KT Micro register protocol**, byte for byte like the Kiwi Ears AD1 (`3302:20E3`) documented by
   [Contour](https://github.com/Chronosauros/contour). The USB identity says *USB Audio Pro* by *TTGK Technology*, on
-  vendor ID `3302`, the vendor ID of WalkPlay-made dongles. USB alone cannot tell which chip is inside; what matters
-  for the app is that the protocol is the KT one.
+  vendor ID `3302`, the vendor ID of WalkPlay-made dongles. WalkPlay's own catalogue gives that product name to its
+  **KT02H20** reference designs and files 54 KT02H20 dongles under `3302`, the AD1 among them, so the chip is most
+  likely a KT02H20 rather than an ALC5686: the adapter looks like a WalkPlay design sold under the HAKUGEI brand, with
+  *ALC5686* as its commercial model name. USB alone cannot prove it; what matters for the app is that the protocol is
+  the KT one. Details in [Compatibility with other DACs](docs/compatibility.md#what-the-hakugei-adapter-really-is).
 - **The control channel hides in a media-key collection.** Windows lists the HID interface as a plain "consumer
   control device" (volume and play keys, report 1). Inside the same collection, on the vendor usage page `0xFF01`, are
   two 10-byte channels: report `0x4B`, the register protocol, and report `0x54`, which on related firmware unlocks the
@@ -214,6 +223,9 @@ Input report `0x4B` answers with the same header; a write is acknowledged with t
 | `0x3B` | Global gain step 1–15 (13 = 0 dB) |
 
 See `HakugeiDesk/Dac/KtProtocol.cs` and `HidDacTransport.cs`.
+
+The **[Developer guide](docs/developer-guide.md)** explains the layers, what each file owns, the rules the code
+follows, and the steps to add a device. The device side has no UI code and can be reused on its own.
 
 ## Other apps in the series
 

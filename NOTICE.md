@@ -29,6 +29,15 @@ same vendor ID whose firmware answered exactly like the HAKUGEI adapter. Hakugei
 project: it is a separate C#/WPF implementation for Windows, built on the same structure as Tanchjim Desk and
 Leteciel Desk.
 
+## Research sources
+
+[docs/compatibility.md](docs/compatibility.md) summarises research done to check compatibility with other DACs and to
+learn the origin and inner workings of the HAKUGEI adapter: open-source projects (Contour, devicePEQ, dongleCTRL,
+FreeDSP-Studio, Trivium, ktmicro-tools, kt02h20-control, kt0231h, qkz_eq, arc-peq, bunny-eq, BunnyDSPLinux, the
+ZhuAudio Z2 tuner), KT Micro's product pages, brand pages and public USB ID databases. They were consulted, not copied:
+no code or data from them is included in the app. All rights remain with their respective authors and owners, under
+their own licences; each is linked from that page.
+
 ## Runtime
 
 The Windows release bundles the .NET runtime (MIT License, © .NET Foundation and Contributors),
