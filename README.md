@@ -86,6 +86,9 @@ the adapter, whether you keep listening on the PC or move to a phone.
 2. Plug in the adapter and run the exe. Windows SmartScreen may warn because the exe is not code-signed:
    choose *More info → Run anyway*, or build it yourself from source.
 
+Requirements: Windows 10 or 11, 64-bit. The app talks to the DAC through the standard Windows HID driver:
+it does not need, install or change any driver.
+
 ### With Scoop
 
 This repository is also a [Scoop](https://scoop.sh) bucket (available from the first release):
@@ -97,9 +100,6 @@ scoop install hakugei-desk
 
 It adds a *Hakugei Desk* Start menu shortcut, `scoop update hakugei-desk` gets new releases,
 and settings are kept across updates.
-
-Requirements: Windows 10 or 11, 64-bit. The app talks to the DAC through the standard Windows HID driver:
-it does not need, install or change any driver.
 
 ## What we found in this DAC
 
@@ -122,7 +122,8 @@ build on it.
   unless asked.
 - **A write is acknowledged with the value 3**, not with an echo of the value written, so the app reads every
   register back after writing it. In the EQ switch register only byte 0 is the setting (2 off, 3 on); bytes 1–3 are status.
-- **Factory state**: EQ off, five flat peaks at register 1, 2, 5, 8 and 10 kHz with Q 0.707, global gain step 13
+- **Factory state**: EQ off, five flat peaks at register frequencies 1, 2, 5, 8 and 10 kHz (played at 2, 4, 10, 16 and 20 kHz
+  with a 48 kHz stream) with Q 0.707, global gain step 13
   (0 dB): identical to the AD1. The firmware register reads `1.0.`, cut at four bytes.
 - **The bands move with the sample rate.** The DSP designs its filters for 24 kHz and runs them at the stream rate, so
   at 48 kHz the factory "1 kHz" band plays at 2 kHz, and at 96 kHz at 4 kHz. The app reads the format Windows uses for

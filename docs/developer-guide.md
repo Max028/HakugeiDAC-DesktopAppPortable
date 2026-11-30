@@ -66,7 +66,7 @@ KT0211L device with band registers at `0x26 + 2n`.
    presence, the EQ switch status-byte rule, `FactoryBands` and whether the device leaves USB after SAVE from
    `KtProtocol` constants into a `KtModel` record, with one entry per device.
 3. **Select the model in the transport.** `HidDacTransport` returns the matched `KtModel` instead of `bool`, and
-   `IsHakugei` becomes a lookup in the table by exact VID, PID and name (needed for `31B2:0111`, which two devices share).
+   `IsHakugei` becomes a lookup in the table by exact VID, PID and name (needed for `31B2:0111`, which several devices share).
 4. **Pass the model down.** `DacController` and `BandEditor` read limits, types and factory bands from the model
    instead of from `KtProtocol` constants; the UI shows the model's name and a generic illustration for non-HAKUGEI devices.
 5. **Guard the digital gain.** Read `0x66` (and `0x01`) and refuse band writes when the digital gain is not zero, as

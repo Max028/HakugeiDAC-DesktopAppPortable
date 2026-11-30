@@ -4,7 +4,7 @@
 
 Hakugei Desk is an independent, free and open-source project. It is **not affiliated with, endorsed by or
 supported by HAKUGEI**, by TTGK Technology, by KT Micro or by the authors of any other app mentioned here.
-"HAKUGEI" is a name of its owner and is used only to identify the hardware this app works with.
+"HAKUGEI" is a name and trademark of its owner and is used only to identify the hardware this app works with.
 
 ## Artwork
 
